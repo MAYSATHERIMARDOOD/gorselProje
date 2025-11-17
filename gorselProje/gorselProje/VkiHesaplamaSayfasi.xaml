@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselProje.VkiHesaplamaSayfasi"
+             Title="Vücut Kitle İndeksi">
+
+	<ScrollView>
+		<VerticalStackLayout Spacing="25" Padding="20">
+
+			<Label Text="Vücut Kitle İndeksi (VKİ) Hesaplama" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+			<Label Text="VKİ = Kilo (kg) / [Boy (m) * Boy (m)]" FontSize="18" TextColor="{StaticResource Primary}" HorizontalOptions="Center" Margin="0,-15,0,0"/>
+
+			<VerticalStackLayout Spacing="5">
+				<Label Text="Kilonuz (KG):" FontAttributes="Bold"/>
+				<Grid ColumnDefinitions="*, Auto">
+					<Slider x:Name="KiloSlider"
+                            Grid.Column="0"
+                            Minimum="40"
+                            Maximum="200"
+                            Value="75"
+                            ValueChanged="Slider_ValueChanged"/>
+
+					<Label x:Name="KiloLabel" Grid.Column="1" Text="75.0 kg" VerticalOptions="Center" FontAttributes="Bold"/>
+				</Grid>
+			</VerticalStackLayout>
+
+			<VerticalStackLayout Spacing="5">
+				<Label Text="Boyunuz (cm):" FontAttributes="Bold"/>
+				<Grid ColumnDefinitions="*, Auto">
+					<Slider x:Name="BoySlider"
+                            Grid.Column="0"
+                            Minimum="130"
+                            Maximum="220"
+                            Value="175"
+                            ValueChanged="Slider_ValueChanged"/>
+
+					<Label x:Name="BoyLabel" Grid.Column="1" Text="175.0 cm" VerticalOptions="Center" FontAttributes="Bold"/>
+				</Grid>
+			</VerticalStackLayout>
+
+			<BoxView HeightRequest="1" Color="DarkGray" Margin="0,10,0,10" />
+
+			<Frame BorderColor="Gray" Padding="20" BackgroundColor="LightYellow">
+				<VerticalStackLayout Spacing="10">
+					<HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+						<Label Text="VKİ Değeriniz:" FontAttributes="Bold" FontSize="20"/>
+						<Label x:Name="VkiDegerLabel" Text="0.00" FontAttributes="Bold" FontSize="20" TextColor="Black"/>
+					</HorizontalStackLayout>
+
+					<Label x:Name="VkiDurumLabel"
+                           Text="Lütfen Boy ve Kilo Girin"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+				</VerticalStackLayout>
+			</Frame>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

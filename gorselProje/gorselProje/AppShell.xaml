@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="gorselProje.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    
+    xmlns:local="clr-namespace:gorselProje" 
+    
+    Shell.FlyoutBehavior="Flyout" 
+    Title="gorselProje">
+
+    <ShellContent
+        Title="Ana Sayfa"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="AnaSayfaRoute"
+        Icon="home_icon.png" />
+
+    <ShellContent
+        Title="Kredi Hesaplama"
+        ContentTemplate="{DataTemplate local:KrediHesaplamaSayfasi}"
+        Route="KrediHesaplamaRoute"
+        Icon="calculator_icon.png" />
+
+    <ShellContent
+        Title="Vücut Kitle İndeksi"
+        ContentTemplate="{DataTemplate local:VkiHesaplamaSayfasi}"
+        Route="VkiHesaplamaRoute"
+        Icon="body_icon.png" />
+
+    <ShellContent
+        Title="Renk Seçici"
+        ContentTemplate="{DataTemplate local:RenkSeciciSayfasi}"
+        Route="RenkSeciciRoute"
+        Icon="color_icon.png" />
+
+</Shell>

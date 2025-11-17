@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselProje.KrediHesaplamaSayfasi"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="25">
+
+            <Label Text="Kredi Hesaplama Aracı" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource Primary}" Margin="0,0,0,10"/>
+
+            <Grid ColumnDefinitions="*, 2*" RowSpacing="5">
+                <Label Grid.Column="0" Text="Kredi Türü Seçiniz:" FontAttributes="Bold" VerticalOptions="Center"/>
+                <Picker x:Name="KrediTuruPicker" Grid.Column="1" Title="Kredi Türü Seçin">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>İhtiyaç Kredisi</x:String>
+                            <x:String>Taşıt Kredisi</x:String>
+                            <x:String>Konut Kredisi</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </Grid>
+
+            <Label Text="Kredi Tutarı (TL):" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <Entry x:Name="TutarEntry" Placeholder="Örn: 10000" Keyboard="Numeric"/>
+
+            <Label Text="Yıllık Faiz Oranı (%):" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <Entry x:Name="FaizOraniEntry" Placeholder="Örn: 1.39" Keyboard="Numeric"/>
+
+            <Label Text="Vade (Ay):" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <Grid ColumnDefinitions="*, Auto">
+                <Slider x:Name="VadeSlider" Grid.Column="0" Minimum="3" Maximum="60" Value="29" ValueChanged="VadeSlider_ValueChanged"/>
+                <Label x:Name="VadeLabel" Grid.Column="1" Text="29 Ay" VerticalOptions="Center" FontAttributes="Bold"/>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,20,0,20" />
+
+            <Button x:Name="HesaplaButton" Text="Krediyi Hesapla" Clicked="HesaplaButton_Clicked"/>
+
+            <Label Text="Hesaplama Sonuçları:" FontAttributes="Bold" FontSize="20" Margin="0,10,0,0"/>
+            <Frame BorderColor="Gray" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*, 2*">
+                        <Label Grid.Column="0" Text="Aylık Taksit:"/>
+                        <Label x:Name="AylikTaksitLabel" Grid.Column="1" Text="0.00 TL" FontAttributes="Bold" TextColor="Green"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Toplam Ödeme:"/>
+                        <Label x:Name="ToplamOdemeLabel" Grid.Row="1" Grid.Column="1" Text="0.00 TL" FontAttributes="Bold" TextColor="Blue"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Toplam Faiz:"/>
+                        <Label x:Name="ToplamFaizLabel" Grid.Row="2" Grid.Column="1" Text="0.00 TL" FontAttributes="Bold" TextColor="Red"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

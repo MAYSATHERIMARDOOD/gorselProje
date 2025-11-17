@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Çözüm Öğeleri/" />
+  <Project Path="gorselProje/gorselProje.Droid/gorselProje.Droid.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="gorselProje/gorselProje.iOS/gorselProje.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="gorselProje/gorselProje.Mac/gorselProje.Mac.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="gorselProje/gorselProje.WinUI/gorselProje.WinUI.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="gorselProje/gorselProje/gorselProje.csproj" />
+</Solution>

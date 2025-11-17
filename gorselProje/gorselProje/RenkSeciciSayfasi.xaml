@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselProje.RenkSeciciSayfasi"
+             Title="Renk Seçici">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="Renk Seçici" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout>
+                    <Label Text="Kırmızı Ton (R):" FontAttributes="Bold" WidthRequest="150"/>
+                    <Label x:Name="RedLabel" Text="0" FontAttributes="Bold" TextColor="Red"/>
+                </HorizontalStackLayout>
+                <Slider x:Name="RedSlider" 
+                        Maximum="255" 
+                        Value="128" 
+                        MaximumTrackColor="LightGray"
+                        MinimumTrackColor="Red"
+                        ValueChanged="RgbSlider_ValueChanged"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout>
+                    <Label Text="Yeşil Ton (G):" FontAttributes="Bold" WidthRequest="150"/>
+                    <Label x:Name="GreenLabel" Text="0" FontAttributes="Bold" TextColor="Green"/>
+                </HorizontalStackLayout>
+                <Slider x:Name="GreenSlider" 
+                        Maximum="255" 
+                        Value="128" 
+                        MaximumTrackColor="LightGray"
+                        MinimumTrackColor="Green"
+                        ValueChanged="RgbSlider_ValueChanged"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout>
+                    <Label Text="Mavi Ton (B):" FontAttributes="Bold" WidthRequest="150"/>
+                    <Label x:Name="BlueLabel" Text="0" FontAttributes="Bold" TextColor="Blue"/>
+                </HorizontalStackLayout>
+                <Slider x:Name="BlueSlider" 
+                        Maximum="255" 
+                        Value="128" 
+                        MaximumTrackColor="LightGray"
+                        MinimumTrackColor="Blue"
+                        ValueChanged="RgbSlider_ValueChanged"/>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*, Auto" Margin="0,15,0,0">
+                <Frame Grid.Column="0" Padding="10" BorderColor="Gray">
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Label Text="Renk Kodu:" FontAttributes="Bold"/>
+                        <Label x:Name="HexCodeLabel" Text="#808080" FontAttributes="Bold" FontSize="18"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Button Grid.Column="1" 
+                        Text="📋 Kopyala" 
+                        Clicked="KopyalaButton_Clicked"
+                        WidthRequest="120"/>
+            </Grid>
+
+            <Button Text="Rastgele Renk Oluştur" 
+                    Clicked="RandomButton_Clicked"
+                    Margin="0,10,0,0" />
+
+        </VerticalStackLayout> 
+    </ScrollView>
+</ContentPage>
